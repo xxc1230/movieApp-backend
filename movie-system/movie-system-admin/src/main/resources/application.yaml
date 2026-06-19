@@ -1,0 +1,47 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+spring:
+  # 数据库
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/uni_movie?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: uni_movie
+    password: 962464cht
+  # 静态资源映射 图片访问
+  web:
+    resources:
+      static-locations: file:${upload.local.path},classpath:/static
+
+# 文件上传配置
+upload:
+  local:
+    path: D:/movie/upload/
+    prefix: /upload
+
+# MyBatis-Plus配置
+mybatis-plus:
+  type-aliases-package: com.softeem.moviesystemadmin.module.*.entity
+  mapper-locations: classpath:mybatis-mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT配置
+jwt:
+  secret: movieAdminSecretKey2026softeem8888
+  expire: 86400000
+
+# Knife4j接口文档
+knife4j:
+  enable: true
+  settings:
+    language: zh_CN
